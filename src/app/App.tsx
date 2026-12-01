@@ -4,23 +4,38 @@ import { useState } from 'react';
 import { LoginPage } from '../features/auth/LoginPage';
 import { useAuth } from '../features/auth/auth.context';
 import { ProveedorAuth } from '../features/auth/auth.store';
+import type { Rol } from '../features/auth/types';
 import { FaresPage } from '../features/fares/FaresPage';
 import { RoutesPage } from '../features/routes/RoutesPage';
 import { SchedulesPage } from '../features/schedules/SchedulesPage';
 
+/** RF-08/RF-09: solo el administrador puede gestionar tarifas. */
 const PESTANAS = [
-  { id: 'rutas', etiqueta: 'Rutas', componente: RoutesPage },
-  { id: 'horarios', etiqueta: 'Horarios', componente: SchedulesPage },
-  { id: 'tarifas', etiqueta: 'Tarifas', componente: FaresPage },
+  { id: 'rutas', etiqueta: 'Rutas', componente: RoutesPage, roles: null },
+  { id: 'horarios', etiqueta: 'Horarios', componente: SchedulesPage, roles: null },
+  {
+    id: 'tarifas',
+    etiqueta: 'Tarifas',
+    componente: FaresPage,
+    roles: ['administrador', 'superadministrador'] as Rol[],
+  },
 ] as const;
 
 type IdPestana = (typeof PESTANAS)[number]['id'];
 
+function pestanasParaRol(rol: Rol | undefined) {
+  return PESTANAS.filter(
+    (pestana) =>
+      pestana.roles === null || (rol !== undefined && pestana.roles.includes(rol)),
+  );
+}
+
 function Panel() {
   const { sesion, salir } = useAuth();
   const [pestana, setPestana] = useState<IdPestana>('rutas');
+  const visibles = pestanasParaRol(sesion?.rol);
   const activa =
-    PESTANAS.find((candidata) => candidata.id === pestana) ?? PESTANAS[0];
+    visibles.find((candidata) => candidata.id === pestana) ?? visibles[0];
   const Contenido = activa.componente;
 
   return (
@@ -48,7 +63,7 @@ function Panel() {
       </header>
 
       <nav className="tosabus-pestanas" aria-label="Secciones del panel">
-        {PESTANAS.map((candidata) => (
+        {visibles.map((candidata) => (
           <button
             key={candidata.id}
             className={
