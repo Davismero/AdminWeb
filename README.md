@@ -5,9 +5,10 @@ para que los administradores gestionen rutas, flota, viajes, reservas,
 pagos y reportes.
 
 Esta entrega incluye **T-01: crear la estructura del repositorio y el entorno
-con Docker y PostgreSQL** (**RNF-13**, despliegue reproducible) y **T-02:
+con Docker y PostgreSQL** (**RNF-13**, despliegue reproducible), **T-02:
 definir el tema visual (colores y tipografía)** (**RNF-07**, interfaz clara y en
-español). Las pantallas de administración llegan a partir de T-08.
+español) y **T-08: panel de gestión de rutas, paradas, horarios y tarifas**
+(**RF-08** y **RF-09**).
 
 ## Requisitos
 
@@ -142,10 +143,82 @@ La tipografía es **Inter** con respaldo del sistema (`system-ui`). Los archivos
 locales de Inter 400/500/700 se añadirán más adelante en `src/assets/fonts/`;
 hoy no se referencia ningún asset inexistente.
 
+## Panel de rutas, horarios y tarifas (T-08)
+
+El panel consume la API REST del backend y cubre **RF-08** (crear, editar y
+desactivar rutas, paradas y horarios; el cambio se refleja en la app sin
+reinstalarla) y **RF-09** (un cambio de tarifa solo afecta a las reservas
+nuevas).
+
+### Cómo probarlo contra el backend
+
+1. Arranca el backend (`D:\tosabus\Bakend_tosabus`) con su `.env` local y siembra
+   los datos de ejemplo (ficticios, sin datos de personas reales):
+
+   ```powershell
+   cd D:\tosabus\Bakend_tosabus
+   npm.cmd run db:migrate:all
+   npm.cmd run db:seed:routes
+   npm.cmd run db:seed:schedules
+   npm.cmd run start
+   ```
+
+2. Copia `.env.example` a `.env.local` en este repositorio y ajusta
+   `VITE_API_URL` si el backend no está en `http://localhost:3000/api/v1`.
+   Arranca el panel con `npm.cmd run dev` y abre `http://localhost:5173`.
+
+3. Inicia sesión con un usuario con rol `administrador` (o
+   `superadministrador`) y su contraseña. El token de acceso se guarda en
+   memoria y en `sessionStorage` (nunca en `localStorage` persistente) y se
+   envía como `Authorization: Bearer` en cada petición. El botón **Cerrar
+   sesión** revoca la sesión.
+
+4. Usa las pestañas **Rutas**, **Horarios** y **Tarifas**:
+   - **Rutas:** crear, editar y desactivar rutas; gestionar paradas (alta,
+     edición, baja y reorden con las flechas).
+   - **Horarios:** elegir ruta y fecha, crear, editar y desactivar horarios.
+     Los días de la semana siguen la convención del backend (1 = domingo …
+     7 = sábado).
+   - **Tarifas:** listar por ruta, consultar el precio vigente de un tramo en
+     una fecha y crear tarifas nuevas.
+
+### RF-09: cambio de tarifa sin afectar reservas anteriores
+
+El formulario **Nueva tarifa** **siempre crea una fila nueva** con
+`vigenteDesde` en una fecha futura (por defecto, mañana). Nunca modifica el
+precio de una tarifa vigente. La casilla _Desactivar la tarifa anterior del
+mismo tramo_ desactiva la tarifa anterior después de crear la nueva, para que
+las reservas nuevas usen el nuevo precio mientras las anteriores conservan el
+suyo. El backend decide la vigencia efectiva en `GET /fares/tramo`.
+
+### Endpoints consumidos
+
+| Método                    | Ruta                                                    | Uso                           |
+| ------------------------- | ------------------------------------------------------- | ----------------------------- |
+| `POST`                    | `/auth/login`, `/auth/logout`                           | Sesión y cierre de sesión     |
+| `GET`                     | `/routes`, `/routes/:id`                                | Listado y detalle de rutas    |
+| `POST`, `PATCH`           | `/routes`, `/routes/:id`, `/routes/:id/desactivar`      | Alta, edición y baja de rutas |
+| `POST`, `PATCH`, `DELETE` | `/routes/:id/paradas…`, `/routes/:id/paradas/reordenar` | Paradas                       |
+| `GET`, `POST`, `PATCH`    | `/schedules…`                                           | Horarios                      |
+| `GET`, `POST`, `PATCH`    | `/fares`, `/fares/tramo…`                               | Tarifas y precio por tramo    |
+
+La identidad de la compañía la toma el servidor del token (RF-40): el panel
+nunca envía `companyId` en el cuerpo ni en la consulta. No se almacenan datos
+de tarjeta (RF-22).
+
+### Pruebas y variables de entorno
+
+`npm.cmd run lint`, `npm.cmd run test` y `npm.cmd run build` se ejecutan sin
+internet: las pruebas mockean `fetch` con dobles de prueba. La única variable
+de entorno es `VITE_API_URL` (sin secretos); se lee al compilar y también en
+desarrollo. Ver la tabla de variables más arriba.
+
 ## Alcance de esta tarea
 
 - **Incluye:** estructura del repositorio, TypeScript estricto, ESLint,
   Prettier, Vitest, React Testing Library, cliente base de la API, Docker,
-  tokens visuales (paleta, tipografía y reglas de contraste) y documentación.
-- **No incluye:** autenticación (T-03 a T-05), pantallas de rutas, flota o
-  ventas (T-08 en adelante) ni archivos binarios de la fuente Inter.
+  tokens visuales (paleta, tipografía y reglas de contraste), autenticación del
+  panel y las pantallas de rutas, paradas, horarios y tarifas (T-08).
+- **No incluye:** flota, viajes, reservas, pagos, reportes (T-10 en adelante),
+  la app móvil (repositorio `Frontend_tosabus`) ni archivos binarios de la
+  fuente Inter.

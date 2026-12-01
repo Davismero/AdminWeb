@@ -1,0 +1,83 @@
+/** Pantalla de inicio de sesión del panel (T-08, RF-02). */
+
+import { useState, type FormEvent } from 'react';
+import { Aviso } from '../../shared/components/Aviso';
+import { Campo } from '../../shared/components/Campo';
+import { useAuth } from './auth.context';
+
+export function LoginPage() {
+  const { iniciar } = useAuth();
+  const [correo, setCorreo] = useState('');
+  const [contrasena, setContrasena] = useState('');
+  const [error, setError] = useState('');
+  const [cargando, setCargando] = useState(false);
+
+  async function enviar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    setError('');
+    setCargando(true);
+    try {
+      await iniciar({ correo, contrasena });
+    } catch (fallo) {
+      setError(
+        fallo instanceof Error
+          ? fallo.message
+          : 'No se pudo iniciar sesión. Inténtalo de nuevo.',
+      );
+    } finally {
+      setCargando(false);
+    }
+  }
+
+  return (
+    <main className="tosabus-layout">
+      <section className="tosabus-tarjeta" aria-labelledby="titulo-login">
+        <div className="tosabus-tarjeta-contenido">
+          <span className="tosabus-detalle-dorado" aria-hidden="true" />
+          <h1 className="tosabus-titulo" id="titulo-login">
+            Iniciar sesión
+          </h1>
+          <p className="tosabus-texto-secundario">
+            Ingresa con tu cuenta de administrador para gestionar rutas,
+            horarios y tarifas.
+          </p>
+
+          <form className="tosabus-formulario" onSubmit={enviar}>
+            <Campo etiqueta="Correo electrónico" htmlFor="correo">
+              <input
+                id="correo"
+                name="correo"
+                type="email"
+                autoComplete="username"
+                required
+                value={correo}
+                onChange={(evento) => setCorreo(evento.target.value)}
+              />
+            </Campo>
+            <Campo etiqueta="Contraseña" htmlFor="contrasena">
+              <input
+                id="contrasena"
+                name="contrasena"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={contrasena}
+                onChange={(evento) => setContrasena(evento.target.value)}
+              />
+            </Campo>
+
+            {error ? <Aviso tipo="error" mensaje={error} /> : null}
+
+            <button
+              className="tosabus-boton-principal"
+              type="submit"
+              disabled={cargando}
+            >
+              {cargando ? 'Ingresando…' : 'Ingresar'}
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  );
+}

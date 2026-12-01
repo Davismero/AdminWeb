@@ -115,3 +115,282 @@ p {
   flex-direction: column;
   gap: var(--tosabus-espacio-2);
 }
+
+/* ---------- T-08: panel, pestañas y formularios (solo tokens de T-02) ---------- */
+
+.tosabus-panel {
+  min-height: 100vh;
+  background: var(--tosabus-crema);
+}
+
+.tosabus-barra-superior {
+  background: var(--tosabus-verde);
+  color: var(--tosabus-blanco);
+  padding: var(--tosabus-espacio-2) var(--tosabus-espacio-3);
+}
+
+.tosabus-barra-superior .tosabus-titulo,
+.tosabus-barra-superior .tosabus-texto-secundario {
+  color: var(--tosabus-blanco);
+}
+
+.tosabus-barra-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tosabus-espacio-2);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.tosabus-barra-contenido > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tosabus-espacio-1);
+}
+
+.tosabus-pestanas {
+  display: flex;
+  gap: var(--tosabus-espacio-1);
+  padding: var(--tosabus-espacio-2) var(--tosabus-espacio-3) 0;
+  max-width: 1120px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.tosabus-pestana {
+  padding: var(--tosabus-espacio-1) var(--tosabus-espacio-2);
+  border: 1px solid var(--tosabus-borde);
+  border-radius: var(--tosabus-radio);
+  background: var(--tosabus-blanco);
+  color: var(--tosabus-texto);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tosabus-pestana--activa {
+  background: var(--tosabus-verde);
+  color: var(--tosabus-blanco);
+  border-color: var(--tosabus-verde-oscuro);
+}
+
+.tosabus-pestana:focus-visible,
+.tosabus-boton-secundario:focus-visible,
+.tosabus-boton-peligro:focus-visible {
+  outline: 2px solid var(--tosabus-verde-oscuro);
+  outline-offset: 2px;
+}
+
+.tosabus-contenido {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--tosabus-espacio-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--tosabus-espacio-3);
+}
+
+.tosabus-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tosabus-espacio-2);
+  padding-top: var(--tosabus-espacio-2);
+  border-top: 1px solid var(--tosabus-borde);
+}
+
+.tosabus-cabecera-seccion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tosabus-espacio-2);
+  flex-wrap: wrap;
+}
+
+.tosabus-boton-secundario,
+.tosabus-boton-peligro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: var(--tosabus-espacio-1) var(--tosabus-espacio-2);
+  border-radius: var(--tosabus-radio);
+  background: var(--tosabus-blanco);
+  color: var(--tosabus-texto);
+  border: 1px solid var(--tosabus-borde);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tosabus-boton-peligro {
+  border-color: var(--tosabus-error);
+  color: var(--tosabus-error);
+}
+
+.tosabus-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tosabus-espacio-2);
+  padding: var(--tosabus-espacio-2);
+  border: 1px solid var(--tosabus-borde);
+  border-radius: var(--tosabus-radio-lg);
+  background: var(--tosabus-blanco);
+}
+
+.tosabus-campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tosabus-espacio-1);
+  font-weight: 700;
+}
+
+.tosabus-campo input,
+.tosabus-campo select {
+  min-height: 40px;
+  padding: var(--tosabus-espacio-1);
+  border: 1px solid var(--tosabus-borde);
+  border-radius: var(--tosabus-radio);
+  background: var(--tosabus-blanco);
+  color: var(--tosabus-texto);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.tosabus-campo input:focus-visible,
+.tosabus-campo select:focus-visible {
+  outline: 2px solid var(--tosabus-verde);
+  outline-offset: 1px;
+}
+
+.tosabus-fila {
+  display: flex;
+  gap: var(--tosabus-espacio-2);
+  flex-wrap: wrap;
+}
+
+.tosabus-fila > * {
+  flex: 1 1 200px;
+}
+
+.tosabus-acciones {
+  display: flex;
+  gap: var(--tosabus-espacio-1);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tosabus-check {
+  display: flex;
+  align-items: center;
+  gap: var(--tosabus-espacio-1);
+}
+
+.tosabus-dias {
+  display: flex;
+  gap: var(--tosabus-espacio-1);
+  flex-wrap: wrap;
+  font-weight: 400;
+}
+
+.tosabus-aviso {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tosabus-espacio-1);
+  padding: var(--tosabus-espacio-1) var(--tosabus-espacio-2);
+  border-radius: var(--tosabus-radio);
+  border: 1px solid currentColor;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tosabus-aviso svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.tosabus-aviso--error {
+  color: var(--tosabus-error);
+  background: var(--tosabus-blanco);
+}
+
+.tosabus-aviso--exito {
+  color: var(--tosabus-exito);
+  background: var(--tosabus-blanco);
+}
+
+.tosabus-insignia-inactiva {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tosabus-espacio-1);
+  padding: var(--tosabus-espacio-1) var(--tosabus-espacio-2);
+  border: 1px solid var(--tosabus-borde);
+  border-radius: var(--tosabus-radio);
+  background: var(--tosabus-crema);
+  color: var(--tosabus-texto-secundario);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tosabus-insignia-inactiva svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.tosabus-lista-tarjetas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tosabus-espacio-2);
+}
+
+.tosabus-lista-tarjetas .tosabus-tarjeta {
+  max-width: none;
+}
+
+.tosabus-lista-paradas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tosabus-espacio-1);
+}
+
+.tosabus-lista-paradas li {
+  display: flex;
+  align-items: center;
+  gap: var(--tosabus-espacio-2);
+  padding: var(--tosabus-espacio-1);
+  border-bottom: 1px solid var(--tosabus-borde);
+}
+
+.tosabus-lista-paradas li > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tosabus-orden {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--tosabus-radio);
+  background: var(--tosabus-dorado);
+  color: var(--tosabus-texto);
+  font-weight: 700;
+}
+
+.tosabus-boton-principal:disabled,
+.tosabus-boton-secundario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
