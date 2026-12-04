@@ -6,17 +6,29 @@ import { useAuth } from '../features/auth/auth.context';
 import { ProveedorAuth } from '../features/auth/auth.store';
 import type { Rol } from '../features/auth/types';
 import { FaresPage } from '../features/fares/FaresPage';
+import { LiveFleetPage } from '../features/fleet/LiveFleetPage';
 import { RoutesPage } from '../features/routes/RoutesPage';
 import { SchedulesPage } from '../features/schedules/SchedulesPage';
 
 /** RF-08/RF-09: solo el administrador puede gestionar tarifas. */
 const PESTANAS = [
   { id: 'rutas', etiqueta: 'Rutas', componente: RoutesPage, roles: null },
-  { id: 'horarios', etiqueta: 'Horarios', componente: SchedulesPage, roles: null },
+  {
+    id: 'horarios',
+    etiqueta: 'Horarios',
+    componente: SchedulesPage,
+    roles: null,
+  },
   {
     id: 'tarifas',
     etiqueta: 'Tarifas',
     componente: FaresPage,
+    roles: ['administrador', 'superadministrador'] as Rol[],
+  },
+  {
+    id: 'flota',
+    etiqueta: 'Flota en vivo',
+    componente: LiveFleetPage,
     roles: ['administrador', 'superadministrador'] as Rol[],
   },
 ] as const;
@@ -26,7 +38,8 @@ type IdPestana = (typeof PESTANAS)[number]['id'];
 function pestanasParaRol(rol: Rol | undefined) {
   return PESTANAS.filter(
     (pestana) =>
-      pestana.roles === null || (rol !== undefined && pestana.roles.includes(rol)),
+      pestana.roles === null ||
+      (rol !== undefined && pestana.roles.includes(rol)),
   );
 }
 
