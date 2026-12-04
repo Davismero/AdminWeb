@@ -7,6 +7,7 @@ import { ProveedorAuth } from '../features/auth/auth.store';
 import type { Rol } from '../features/auth/types';
 import { FaresPage } from '../features/fares/FaresPage';
 import { LiveFleetPage } from '../features/fleet/LiveFleetPage';
+import { ReportsPage } from '../features/reports/ReportsPage';
 import { RoutesPage } from '../features/routes/RoutesPage';
 import { SchedulesPage } from '../features/schedules/SchedulesPage';
 
@@ -29,6 +30,12 @@ const PESTANAS = [
     id: 'flota',
     etiqueta: 'Flota en vivo',
     componente: LiveFleetPage,
+    roles: ['administrador', 'superadministrador'] as Rol[],
+  },
+  {
+    id: 'reportes',
+    etiqueta: 'Reportes',
+    componente: ReportsPage,
     roles: ['administrador', 'superadministrador'] as Rol[],
   },
 ] as const;
