@@ -335,7 +335,7 @@ export function FaresPage() {
       {exito ? <Aviso tipo="exito" mensaje={exito} /> : null}
 
       <form className="tosabus-formulario" onSubmit={consultar}>
-        <h3>Consultar precio por tramo (RF-07)</h3>
+        <h3>Consultar precio por tramo</h3>
         <div className="tosabus-fila">
           <Campo etiqueta="Origen" htmlFor="consulta-origen">
             <select
