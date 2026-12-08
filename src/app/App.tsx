@@ -6,6 +6,7 @@ import { useAuth } from '../features/auth/auth.context';
 import { ProveedorAuth } from '../features/auth/auth.store';
 import type { Rol } from '../features/auth/types';
 import { FaresPage } from '../features/fares/FaresPage';
+import { DriversPage } from '../features/fleet/DriversPage';
 import { LiveFleetPage } from '../features/fleet/LiveFleetPage';
 import { RoutesPage } from '../features/routes/RoutesPage';
 import { SchedulesPage } from '../features/schedules/SchedulesPage';
@@ -23,6 +24,12 @@ const PESTANAS = [
     id: 'tarifas',
     etiqueta: 'Tarifas',
     componente: FaresPage,
+    roles: ['administrador', 'superadministrador'] as Rol[],
+  },
+  {
+    id: 'conductores',
+    etiqueta: 'Conductores',
+    componente: DriversPage,
     roles: ['administrador', 'superadministrador'] as Rol[],
   },
   {
@@ -62,7 +69,7 @@ function Panel() {
             </h1>
             <p className="tosabus-texto-secundario">
               Rol: {sesion?.rol ?? 'sin sesión'}
-              {sesion?.companyId ? ` · Compañía: ${sesion.companyId}` : ''}
+              {sesion?.companyId ? ' · Cooperativa TosaBus' : ''}
             </p>
           </div>
           <button

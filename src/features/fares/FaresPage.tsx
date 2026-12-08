@@ -125,7 +125,7 @@ export function FaresPage() {
     }
     if (vigenteDesde <= fechaHoy()) {
       setError(
-        'La vigencia debe empezar en una fecha futura para no afectar a reservas existentes (RF-09).',
+        'La vigencia debe empezar en una fecha futura para no afectar a reservas existentes.',
       );
       return;
     }
@@ -153,8 +153,8 @@ export function FaresPage() {
       }
       setExito(
         desactivarAnterior
-          ? 'Tarifa nueva creada con vigencia futura; la tarifa anterior se desactivó. Las reservas nuevas usarán el nuevo precio (RF-09).'
-          : 'Tarifa nueva creada con vigencia futura. Las reservas nuevas usarán el nuevo precio (RF-09).',
+          ? 'Tarifa nueva creada con vigencia futura; la tarifa anterior se desactivó. Las reservas nuevas usarán el nuevo precio.'
+          : 'Tarifa nueva creada con vigencia futura. Las reservas nuevas usarán el nuevo precio.',
       );
       setPrecio('');
       refrescar();
@@ -232,7 +232,7 @@ export function FaresPage() {
       </Campo>
 
       <form className="tosabus-formulario" onSubmit={crear}>
-        <h3>Nueva tarifa (RF-09)</h3>
+        <h3>Nueva tarifa</h3>
         <p className="tosabus-texto-secundario">
           Un cambio de tarifa solo afecta a las reservas nuevas: se crea una
           tarifa con vigencia futura, sin modificar el precio de la tarifa
