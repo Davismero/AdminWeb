@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Política de Privacidad — TosaBus</title>
+    <style>
+      :root {
+        --verde: #1f7a33;
+        --verde-oscuro: #14532d;
+        --crema: #f5f9f3;
+        --blanco: #ffffff;
+        --texto: #1b2a1f;
+        --secundario: #5a6b5e;
+        --borde: #d6e0d4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          'Inter',
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        background: var(--crema);
+        color: var(--texto);
+        line-height: 1.65;
+      }
+      header {
+        background: var(--verde);
+        color: var(--blanco);
+        padding: 24px 16px;
+      }
+      header .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      header h1 {
+        margin: 0 0 4px;
+        font-size: 1.75rem;
+      }
+      header p {
+        margin: 0;
+        opacity: 0.92;
+      }
+      main {
+        max-width: 860px;
+        margin: 24px auto 48px;
+        padding: 0 16px;
+      }
+      section {
+        background: var(--blanco);
+        border: 1px solid var(--borde);
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        margin-top: 0;
+        color: var(--verde-oscuro);
+        font-size: 1.15rem;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      footer {
+        text-align: center;
+        color: var(--secundario);
+        font-size: 0.9rem;
+        padding-bottom: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>Política de Privacidad de TosaBus</h1>
+        <p>Última actualización: 4 de diciembre de 2026</p>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Alcance y responsable</h2>
+        <p>
+          Esta Política de Privacidad aplica específicamente a la aplicación
+          móvil <strong>TosaBus</strong> (Android) y a su panel web
+          administrativo, orientados a la consulta de rutas, reserva de boletos
+          y seguimiento de buses en Tosagua, Manabí, Ecuador.
+        </p>
+        <p>
+          Contacto de privacidad y soporte:
+          <strong>soporte@tosabus.demo</strong>
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Datos que recopilamos</h2>
+        <ul>
+          <li>
+            <strong>Cuenta y perfil:</strong> correo electrónico, nombre, número
+            de teléfono opcional, rol de usuario (pasajero, conductor o
+            administrador) y contraseña almacenada exclusivamente mediante hash
+            criptográfico (bcrypt).
+          </li>
+          <li>
+            <strong>Reservas y boletos:</strong> viajes consultados, número de
+            asiento, estado de reserva/pago, código QR de abordaje y comprobante
+            de pago.
+          </li>
+          <li>
+            <strong>Ubicación GPS (solo conductores):</strong> coordenadas de
+            latitud, longitud y velocidad aproximada, recopiladas únicamente
+            cuando el conductor inicia un viaje y otorga consentimiento
+            explícito para compartir la ubicación en tiempo real.
+          </li>
+          <li>
+            <strong>Notificaciones push:</strong> identificador técnico del
+            dispositivo (token FCM) para enviar avisos de reserva, pago,
+            recordatorios de salida y cercanía del bus.
+          </li>
+          <li>
+            <strong>Datos de pago:</strong> TosaBus
+            <strong
+              >no recopila, procesa ni almacena números de tarjeta de crédito o
+              débito ni códigos CVV</strong
+            >. Las transacciones se gestionan a través de una pasarela de pagos
+            externa.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Cómo usamos los datos</h2>
+        <ul>
+          <li>
+            Gestionar el registro, autenticación e inicio de sesión seguro.
+          </li>
+          <li>
+            Procesar reservas de asientos, emitir boletos con código QR y
+            validar el abordaje.
+          </li>
+          <li>
+            Mostrar la ubicación del bus en el mapa en tiempo real y calcular el
+            tiempo estimado de llegada (ETA) a cada parada.
+          </li>
+          <li>
+            Enviar notificaciones operativas sobre reservas, pagos, retrasos o
+            cambios de horario.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Terceros con los que compartimos datos</h2>
+        <p>
+          TosaBus no vende datos personales. Únicamente comparte los datos
+          estrictamente necesarios con los siguientes tipos de proveedores:
+        </p>
+        <ul>
+          <li>
+            <strong
+              >Infraestructura de base de datos (Supabase / PostgreSQL):</strong
+            >
+            almacenamiento cifrado con aislamiento por compañía (Row Level
+            Security).
+          </li>
+          <li>
+            <strong
+              >Servicio de notificaciones push (Firebase Cloud Messaging —
+              Google LLC):</strong
+            >
+            entrega de notificaciones al dispositivo del usuario mediante su
+            token FCM.
+          </li>
+          <li>
+            <strong>Servicios de mapas (OpenStreetMap):</strong> carga de mapas
+            y visualización de rutas, paradas y posición del bus.
+          </li>
+          <li>
+            <strong>Pasarela de pagos externa:</strong> procesamiento seguro de
+            pagos de boletos sin exposición de datos de tarjeta en nuestros
+            servidores.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Seguridad, retención y derechos del usuario</h2>
+        <p>
+          Toda comunicación entre la aplicación y el servidor utiliza cifrado
+          HTTPS/TLS. Conservamos los datos mientras tu cuenta permanezca activa
+          o sea necesario para cumplir con la prestación del servicio.
+        </p>
+        <p>
+          Puedes consultar y actualizar tus datos desde la sección de perfil,
+          revocar permisos de ubicación desde los ajustes de Android o solicitar
+          la eliminación de tu cuenta y datos escribiendo a
+          <strong>soporte@tosabus.demo</strong>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      TosaBus — Transparencia y protección de datos del pasajero y conductor.
+    </footer>
+  </body>
+</html>

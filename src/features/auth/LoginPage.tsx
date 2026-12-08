@@ -76,6 +76,37 @@ export function LoginPage() {
               {cargando ? 'Ingresando…' : 'Ingresar'}
             </button>
           </form>
+          <div style={{ marginTop: 'var(--tosabus-espacio-2)' }}>
+            <p
+              className="tosabus-texto-secundario"
+              style={{ marginBottom: 8, textAlign: 'center' }}
+            >
+              Acceso rápido de demostración:
+            </p>
+            <button
+              className="tosabus-boton-secundario"
+              type="button"
+              style={{ width: '100%' }}
+              onClick={() => {
+                setCorreo('admin@tosabus.demo');
+                setContrasena('TosaBusDemo2026!');
+                setError('');
+              }}
+            >
+              Demo Administrador
+            </button>
+          </div>
+          <p
+            className="tosabus-texto-secundario"
+            style={{
+              marginTop: 'var(--tosabus-espacio-2)',
+              textAlign: 'center',
+            }}
+          >
+            <a href="/privacidad.html" target="_blank" rel="noreferrer">
+              Política de Privacidad
+            </a>
+          </p>
         </div>
       </section>
     </main>

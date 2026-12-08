@@ -13,3 +13,31 @@ export interface ElementoFlotaEnVivo {
   velocidadKmh: number | null;
   registradoEn: string | null;
 }
+
+export interface Conductor {
+  id: string;
+  nombre: string;
+  licencia: string;
+  telefono: string | null;
+  usuarioId?: string | null;
+  correo?: string | null;
+  activo: boolean;
+}
+
+export interface DatosConductor {
+  nombre: string;
+  licencia: string;
+  telefono?: string | null;
+  usuarioId?: string | null;
+}
+
+export interface DatosCuentaConductor {
+  correo: string;
+  contrasena: string;
+}
+
+export interface CuentaConductorCreada {
+  id: string;
+  correo: string;
+  rol: string;
+}
