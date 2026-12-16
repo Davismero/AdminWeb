@@ -2,12 +2,16 @@
 
 import { useState } from 'react';
 import { LoginPage } from '../features/auth/LoginPage';
+import { ProfilePage } from '../features/auth/ProfilePage';
 import { useAuth } from '../features/auth/auth.context';
 import { ProveedorAuth } from '../features/auth/auth.store';
 import type { Rol } from '../features/auth/types';
 import { FaresPage } from '../features/fares/FaresPage';
+import { BusesTripsPage } from '../features/fleet/BusesTripsPage';
 import { DriversPage } from '../features/fleet/DriversPage';
 import { LiveFleetPage } from '../features/fleet/LiveFleetPage';
+import { AlertsPage } from '../features/notifications/AlertsPage';
+import { ReportsPage } from '../features/reports/ReportsPage';
 import { RoutesPage } from '../features/routes/RoutesPage';
 import { SchedulesPage } from '../features/schedules/SchedulesPage';
 
@@ -27,6 +31,12 @@ const PESTANAS = [
     roles: ['administrador', 'superadministrador'] as Rol[],
   },
   {
+    id: 'buses-viajes',
+    etiqueta: 'Buses y viajes',
+    componente: BusesTripsPage,
+    roles: ['administrador', 'superadministrador'] as Rol[],
+  },
+  {
     id: 'conductores',
     etiqueta: 'Conductores',
     componente: DriversPage,
@@ -37,6 +47,24 @@ const PESTANAS = [
     etiqueta: 'Flota en vivo',
     componente: LiveFleetPage,
     roles: ['administrador', 'superadministrador'] as Rol[],
+  },
+  {
+    id: 'reportes',
+    etiqueta: 'Reportes y caja',
+    componente: ReportsPage,
+    roles: ['administrador', 'superadministrador'] as Rol[],
+  },
+  {
+    id: 'avisos',
+    etiqueta: 'Avisos',
+    componente: AlertsPage,
+    roles: ['administrador', 'superadministrador'] as Rol[],
+  },
+  {
+    id: 'perfil',
+    etiqueta: 'Perfil',
+    componente: ProfilePage,
+    roles: null,
   },
 ] as const;
 
@@ -62,15 +90,22 @@ function Panel() {
     <div className="tosabus-panel">
       <header className="tosabus-barra-superior">
         <div className="tosabus-barra-contenido">
-          <div>
-            <span className="tosabus-detalle-dorado" aria-hidden="true" />
-            <h1 className="tosabus-titulo">
-              Panel de administración de TosaBus
-            </h1>
-            <p className="tosabus-texto-secundario">
-              Rol: {sesion?.rol ?? 'sin sesión'}
-              {sesion?.companyId ? ' · Cooperativa TosaBus' : ''}
-            </p>
+          <div className="tosabus-marca-header">
+            <img
+              src="/logo-tosabus.png"
+              alt="TosaBus"
+              className="tosabus-logo-header"
+            />
+            <div className="tosabus-marca-texto">
+              <span className="tosabus-detalle-dorado" aria-hidden="true" />
+              <h1 className="tosabus-titulo">
+                Panel de administración de TosaBus
+              </h1>
+              <p className="tosabus-texto-secundario">
+                Rol: {sesion?.rol ?? 'sin sesión'}
+                {sesion?.companyId ? ' · Cooperativa TosaBus' : ''}
+              </p>
+            </div>
           </div>
           <button
             className="tosabus-boton-secundario"
@@ -101,7 +136,9 @@ function Panel() {
       </nav>
 
       <main className="tosabus-contenido">
-        <Contenido />
+        <div className="tosabus-vista-animada" key={activa.id}>
+          <Contenido />
+        </div>
       </main>
     </div>
   );

@@ -33,6 +33,11 @@ export function LoginPage() {
     <main className="tosabus-layout">
       <section className="tosabus-tarjeta" aria-labelledby="titulo-login">
         <div className="tosabus-tarjeta-contenido">
+          <img
+            src="/logo-tosabus.png"
+            alt="Logo de TosaBus"
+            className="tosabus-logo-login"
+          />
           <span className="tosabus-detalle-dorado" aria-hidden="true" />
           <h1 className="tosabus-titulo" id="titulo-login">
             Iniciar sesión
