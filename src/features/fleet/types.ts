@@ -41,3 +41,42 @@ export interface CuentaConductorCreada {
   correo: string;
   rol: string;
 }
+
+export interface Bus {
+  id: string;
+  placa: string;
+  modelo: string;
+  capacidad: number;
+  capacidadDePie: number;
+  estado: 'activo' | 'inactivo';
+  asignableAViaje: boolean;
+}
+
+export interface DatosBus {
+  placa: string;
+  modelo: string;
+  capacidad: number;
+  capacidadDePie: number;
+}
+
+export interface Viaje {
+  id: string;
+  rutaId: string;
+  busId: string;
+  conductorId: string;
+  fechaHoraSalida: string;
+  fechaHoraLlegada: string;
+  precio: number;
+  moneda: string;
+  estado: string;
+}
+
+export interface DatosViaje {
+  rutaId: string;
+  busId: string;
+  conductorId: string;
+  fechaHoraSalida: string;
+  fechaHoraLlegada: string;
+  precio: number;
+  moneda?: string;
+}
